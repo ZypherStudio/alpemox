@@ -295,6 +295,7 @@ class ReelsBeatSynth {
 
 export const MobileReelsEditor: React.FC = () => {
   const setActivePage = useStudioStore((s) => s.setActivePage);
+  const consumeCutsMediaQueue = useStudioStore((s) => s.consumeCutsMediaQueue);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const mediaInputRef = useRef<HTMLInputElement | null>(null);
@@ -313,6 +314,7 @@ export const MobileReelsEditor: React.FC = () => {
   const [currentTime, setCurrentTime] = useState(0);
   const [beatGenre, setBeatGenre] = useState<BeatGenreId>('phonk');
   const [bpm, setBpm] = useState(128);
+  const [showRetentionBar, setShowRetentionBar] = useState(true);
   const [customAudioUrl, setCustomAudioUrl] = useState<string | null>(null);
   const [recording, setRecording] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -321,6 +323,31 @@ export const MobileReelsEditor: React.FC = () => {
     setToast(msg);
     window.setTimeout(() => setToast(null), 2400);
   }, []);
+
+  // Consume any image sent directly from Alpemox Photo ("Reels'e At")
+  useEffect(() => {
+    const queued = consumeCutsMediaQueue();
+    if (queued.length > 0) {
+      const imported: ReelsClip[] = queued.map((q, idx) => ({
+        id: `rc_photo_${Date.now().toString(36)}_${idx}`,
+        title: q.title.slice(0, 22),
+        kind: 'image',
+        srcUrl: q.dataUrl,
+        durationSec: 2.2,
+        speedMode: '1x',
+        fx: 'zoom-whip',
+        caption: 'ALPEMOX PHOTO İLE DÜZENLENDİ!',
+        captionStyle: 'hormozi',
+        accentColor: '#facc15',
+        bgStart: '#090d16',
+        bgEnd: '#1e293b',
+      }));
+      setClips((prev) => [...imported, ...prev]);
+      setSelectedClipId(imported[0].id);
+      setCurrentTime(0);
+      showToast(`"${imported[0].title}" Reels zaman çizelgesine eklendi!`);
+    }
+  }, [consumeCutsMediaQueue, showToast]);
 
   const totalDuration = useMemo(
     () => Math.max(0.5, clips.reduce((acc, c) => acc + c.durationSec, 0)),
@@ -590,9 +617,21 @@ export const MobileReelsEditor: React.FC = () => {
       });
     }
 
+    // Viral Top Retention Progress Bar
+    if (showRetentionBar) {
+      const pct = Math.min(1, Math.max(0, currentTime / Math.max(0.1, totalDuration)));
+      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.fillRect(0, 0, w, 6);
+      const barGrad = ctx.createLinearGradient(0, 0, w, 0);
+      barGrad.addColorStop(0, '#f43f5e');
+      barGrad.addColorStop(1, '#facc15');
+      ctx.fillStyle = barGrad;
+      ctx.fillRect(0, 0, w * pct, 6);
+    }
+
     // Subtle top timecode stamp during preview only (or clip indicator)
     void localTime;
-  }, [activeClipInfo, beatGenre, bpm, canvasSize, currentTime, playing]);
+  }, [activeClipInfo, beatGenre, bpm, canvasSize, currentTime, playing, showRetentionBar, totalDuration]);
 
   const handleMediaImport = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
@@ -868,21 +907,30 @@ export const MobileReelsEditor: React.FC = () => {
       <div className="border-t border-white/10 bg-[#0d111a] px-3 py-2.5 shrink-0">
         {dockTab === 'clips' && selectedClip && (
           <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 data-testid="reels-split-btn"
                 onClick={handleSplitSelected}
-                className="flex h-9 items-center gap-1 rounded-xl border border-white/15 bg-white/5 px-3 font-semibold hover:bg-white/10"
+                className="flex h-9 items-center gap-1 rounded-xl border border-white/15 bg-white/5 px-2.5 font-semibold hover:bg-white/10"
               >
                 <Scissors className="h-3.5 w-3.5 text-sky-400" /> Böl
               </button>
               <button
                 type="button"
                 onClick={() => mediaInputRef.current?.click()}
-                className="flex h-9 items-center gap-1 rounded-xl border border-white/15 bg-white/5 px-3 font-semibold hover:bg-white/10"
+                className="flex h-9 items-center gap-1 rounded-xl border border-white/15 bg-white/5 px-2.5 font-semibold hover:bg-white/10"
               >
-                <Upload className="h-3.5 w-3.5 text-emerald-400" /> Video / Foto Ekle
+                <Upload className="h-3.5 w-3.5 text-emerald-400" /> Medya
+              </button>
+              <button
+                type="button"
+                data-testid="reels-open-photo-btn"
+                onClick={() => setActivePage('studio', 'photo')}
+                className="flex h-9 items-center gap-1 rounded-xl border border-sky-400/35 bg-sky-500/15 px-2.5 font-semibold text-sky-200 hover:bg-sky-500/25"
+                title="Fotoğraf / Kapak düzenlemek için Alpemox Photo'ya geç"
+              >
+                <Sparkles className="h-3.5 w-3.5" /> Foto Editör
               </button>
               {clips.length > 1 && (
                 <button
@@ -983,6 +1031,17 @@ export const MobileReelsEditor: React.FC = () => {
 
         {dockTab === 'fx' && selectedClip && (
           <div className="mx-auto flex max-w-2xl items-center gap-1.5 overflow-x-auto text-xs">
+            <button
+              type="button"
+              onClick={() => setShowRetentionBar((v) => !v)}
+              className={`h-9 shrink-0 rounded-xl border px-3 font-semibold ${
+                showRetentionBar
+                  ? 'border-rose-400 bg-rose-500/20 text-rose-200'
+                  : 'border-white/10 bg-white/5 text-slate-300'
+              }`}
+            >
+              İlerleme Çubuğu
+            </button>
             {FX_OPTIONS.map((fx) => (
               <button
                 key={fx.id}

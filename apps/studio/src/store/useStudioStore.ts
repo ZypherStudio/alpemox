@@ -59,6 +59,7 @@ interface StudioState {
   selectedObject3DId: string | null;
   leftSidebarOpen: boolean;
   rightSidebarOpen: boolean;
+  cutsMediaQueue: Array<{ title: string; dataUrl: string }>;
 
   // Live captures passed to AI Craft & Pipeline
   stageRgbDataUrl: string | null;
@@ -144,6 +145,9 @@ interface StudioState {
   addMoodboardItem: (item: Omit<MoodboardItem, 'id'>) => void;
   updateMoodboardItem: (id: string, patch: Partial<MoodboardItem>) => void;
   deleteMoodboardItem: (id: string) => void;
+
+  pushImageToCuts: (title: string, dataUrl: string) => void;
+  consumeCutsMediaQueue: () => Array<{ title: string; dataUrl: string }>;
 
   // 2D Photo Layers
   add2DLayer: (partial: Partial<Layer2D>) => void;
@@ -264,8 +268,9 @@ export const useStudioStore = create<StudioState>((set, get) => ({
   selectedLayerId: 'layer-title',
   selectedVectorId: 'vec-badge',
   selectedObject3DId: 'mannequin-1',
-  leftSidebarOpen: true,
-  rightSidebarOpen: true,
+  leftSidebarOpen: typeof window !== 'undefined' ? window.innerWidth >= 1024 : true,
+  rightSidebarOpen: typeof window !== 'undefined' ? window.innerWidth >= 1024 : true,
+  cutsMediaQueue: [],
 
   stageRgbDataUrl: null,
   stageDepthDataUrl: null,
@@ -486,6 +491,13 @@ export const useStudioStore = create<StudioState>((set, get) => ({
   setSelectedObject3DId: (selectedObject3DId) => set({ selectedObject3DId }),
   toggleLeftSidebar: () => set((s) => ({ leftSidebarOpen: !s.leftSidebarOpen })),
   toggleRightSidebar: () => set((s) => ({ rightSidebarOpen: !s.rightSidebarOpen })),
+  pushImageToCuts: (title, dataUrl) =>
+    set((s) => ({ cutsMediaQueue: [...s.cutsMediaQueue, { title, dataUrl }] })),
+  consumeCutsMediaQueue: () => {
+    const queued = get().cutsMediaQueue;
+    if (queued.length > 0) set({ cutsMediaQueue: [] });
+    return queued;
+  },
   setSettingsOpen: (settingsOpen) => set({ settingsOpen }),
   setPricingOpen: (pricingOpen) => set({ pricingOpen }),
 

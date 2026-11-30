@@ -82,15 +82,15 @@ export default function App() {
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#0b0b0c] text-slate-100">
       {/* Top Studio Header */}
-      <header className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-slate-800/80 bg-[#0d1018] px-3">
-        <div className="flex items-center gap-2">
+      <header className="flex h-12 shrink-0 items-center justify-between gap-1.5 border-b border-slate-800/80 bg-[#0d1018] px-2 sm:px-3 overflow-hidden">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             onClick={() => setActivePage('site')}
             title="Alpemox Ana Site & İndirme Merkezi"
-            className="flex items-center gap-2 rounded-md pr-1.5 transition hover:bg-slate-900"
+            className="flex items-center gap-2 rounded-md pr-1 transition hover:bg-slate-900"
           >
-            <AlpemoxAppLogo appId={activeApp.id} size={28} />
-            <div className="text-left">
+            <AlpemoxAppLogo appId={activeApp.id} size={26} />
+            <div className="hidden sm:block text-left">
               <div className="font-display text-xs font-extrabold tracking-tight text-white">
                 {activeApp.name.toUpperCase()}
               </div>
@@ -135,7 +135,7 @@ export default function App() {
             <PanelLeft className="h-3.5 w-3.5" />
           </button>
 
-          <div className="flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-1">
             <select
               value={project.id}
               onChange={(e) => void selectProject(e.target.value)}
@@ -165,7 +165,7 @@ export default function App() {
         </div>
 
         {/* Center Branded App Switcher */}
-        <div className="flex items-center gap-0.5 overflow-x-auto rounded-lg border border-slate-800 bg-slate-900/90 p-0.5">
+        <div className="flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg border border-slate-800 bg-slate-900/90 p-0.5">
           {ALPEMOX_SUITE_APPS.map((app) => (
             <button
               key={app.id}
@@ -184,14 +184,14 @@ export default function App() {
         </div>
 
         {/* Right Connectivity + Settings */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           {lastSyncNotice && (
             <span className="hidden rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300 2xl:inline">
               {lastSyncNotice}
             </span>
           )}
           <div
-            className={`flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] ${
+            className={`hidden sm:flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] ${
               wsConnected
                 ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
                 : 'border-amber-500/30 bg-amber-500/10 text-amber-300'
@@ -204,7 +204,7 @@ export default function App() {
           <button
             onClick={() => setLocale(locale === 'tr' ? 'en' : 'tr')}
             title="Dil Değiştir (TR / EN)"
-            className="rounded-md border border-slate-800 bg-slate-900 px-2 py-1 font-mono text-[11px] font-bold text-slate-200 hover:border-[#4e7bfb]"
+            className="hidden sm:inline-flex rounded-md border border-slate-800 bg-slate-900 px-2 py-1 font-mono text-[11px] font-bold text-slate-200 hover:border-[#4e7bfb]"
           >
             {locale.toUpperCase()}
           </button>
@@ -212,7 +212,7 @@ export default function App() {
           <button
             onClick={() => setPricingOpen(true)}
             title="Alpemox Cloud"
-            className="flex items-center gap-1 rounded-md border border-[#4e7bfb]/40 bg-[#4e7bfb]/15 px-2 py-1 text-[11px] font-bold text-sky-300 transition hover:bg-[#4e7bfb] hover:text-white"
+            className="hidden sm:flex items-center gap-1 rounded-md border border-[#4e7bfb]/40 bg-[#4e7bfb]/15 px-2 py-1 text-[11px] font-bold text-sky-300 transition hover:bg-[#4e7bfb] hover:text-white"
           >
             <Cloud className="h-3 w-3" />
             <span>{t(locale, 'cloud')}</span>

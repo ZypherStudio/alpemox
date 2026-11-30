@@ -23,6 +23,7 @@ import {
   Layers,
   Crop,
   Check,
+  Flame,
 } from 'lucide-react';
 import { DEFAULT_LAYER_FILTERS, type Layer2D, type LutPreset } from '@opencraft/shared';
 import { useStudioStore, type CanvasTool } from '../store/useStudioStore';
@@ -56,6 +57,8 @@ export function Canvas2DEditor() {
   const registerCanvasExport = useStudioStore((s) => s.registerCanvasExport);
   const license = useStudioStore((s) => s.license);
   const setPricingOpen = useStudioStore((s) => s.setPricingOpen);
+  const setActivePage = useStudioStore((s) => s.setActivePage);
+  const pushImageToCuts = useStudioStore((s) => s.pushImageToCuts);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const maskCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -815,8 +818,8 @@ export function Canvas2DEditor() {
 
   return (
     <div className="relative flex h-full w-full min-w-0 flex-col overflow-hidden bg-[#0b0d13]">
-      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-slate-800/80 bg-[#111521] px-2.5 py-1.5 text-xs">
-        <div className="flex flex-wrap items-center gap-0.5">
+      <div className="flex flex-nowrap items-center justify-between gap-2 overflow-x-auto border-b border-slate-800/80 bg-[#111521] px-2.5 py-1.5 text-xs md:flex-wrap">
+        <div className="flex shrink-0 items-center gap-0.5 md:flex-wrap">
           {tools.map((t) => {
             const Icon = t.icon;
             return (
@@ -845,7 +848,7 @@ export function Canvas2DEditor() {
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5 md:flex-wrap">
           <input
             type="color"
             value={brushColor}
@@ -1042,11 +1045,27 @@ export function Canvas2DEditor() {
             <option value="webp:full">WebP Full</option>
             <option value="jpeg:720p">JPEG 720p</option>
           </select>
+
+          <button
+            type="button"
+            data-testid="photo-send-to-cuts-btn"
+            onClick={() => {
+              const comp = canvasRef.current;
+              if (!comp) return;
+              pushImageToCuts(selectedLayer?.name || 'Photo Kapak', comp.toDataURL('image/png'));
+              setActivePage('cuts');
+            }}
+            className="flex shrink-0 items-center gap-1 rounded bg-gradient-to-r from-rose-500 to-amber-500 px-2.5 py-1 text-[11px] font-bold text-white hover:brightness-110"
+            title="Düzenlediğin fotoğrafı doğrudan Alpemox Cuts mobil Reels kurgusuna gönder"
+          >
+            <Flame className="h-3 w-3" />
+            <span>Reels’e At</span>
+          </button>
         </div>
       </div>
 
       {(showPhotoAdjust || viewportMode === 'photo') && selectedLayer && (
-        <div className="flex flex-wrap items-center gap-2.5 border-b border-slate-800/80 bg-[#0e121c] px-3 py-1.5 text-[11px] text-slate-300">
+        <div className="flex flex-nowrap items-center gap-2.5 overflow-x-auto border-b border-slate-800/80 bg-[#0e121c] px-3 py-1.5 text-[11px] text-slate-300 md:flex-wrap">
           {(
             [
               ['brightness', 'Parlaklık', 30, 200],
@@ -1208,7 +1227,7 @@ export function Canvas2DEditor() {
             width: `${Math.round((project.canvasWidth || 1024) * zoom)}px`,
             height: `${Math.round((project.canvasHeight || 1024) * zoom)}px`,
           }}
-          className="shrink-0 cursor-crosshair rounded border border-slate-700/80 shadow-2xl"
+          className="shrink-0 touch-none cursor-crosshair rounded border border-slate-700/80 shadow-2xl"
         />
 
         <div className="absolute bottom-2.5 right-3 flex items-center gap-1.5 rounded bg-black/75 px-2.5 py-1 text-[11px] text-slate-300 backdrop-blur">

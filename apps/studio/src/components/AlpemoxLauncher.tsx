@@ -17,6 +17,8 @@ import {
   MessageSquarePlus,
   ThumbsUp,
   Mail,
+  Flame,
+  Smartphone,
 } from 'lucide-react';
 import {
   ALPEMOX_SUITE_APPS,
@@ -226,9 +228,10 @@ export function AlpemoxLauncher() {
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setActivePage('cuts')}
+                  data-testid="launcher-open-cuts-btn"
                   className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-rose-500 to-amber-500 px-4 py-2 text-xs font-bold text-white hover:brightness-110"
                 >
-                  <Play className="h-3.5 w-3.5" />
+                  <Flame className="h-3.5 w-3.5" />
                   Mobil Reels (Cuts)
                 </button>
                 <button
@@ -237,6 +240,69 @@ export function AlpemoxLauncher() {
                 >
                   <Play className="h-3.5 w-3.5" />
                   Ana Stüdyoyu Başlat
+                </button>
+              </div>
+            </div>
+
+            {/* Mobile-First Super-App Hub */}
+            <div
+              data-testid="launcher-mobile-hub"
+              className="rounded-2xl border border-rose-500/30 bg-gradient-to-br from-[#16121d] via-[#111521] to-[#0f172a] p-4 space-y-3"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Smartphone className="h-4 w-4 text-rose-400" />
+                  <span className="font-display text-sm font-bold text-white">
+                    Mobil Özel Optimize Modüller (Super-App Hub)
+                  </span>
+                </div>
+                <span className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                  Dokunmatik + PWA
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                <button
+                  type="button"
+                  data-testid="hub-cuts-card"
+                  onClick={() => setActivePage('cuts')}
+                  className="flex flex-col items-start gap-1 rounded-xl border border-rose-400/40 bg-rose-500/15 p-3 text-left transition hover:bg-rose-500/25"
+                >
+                  <Flame className="h-5 w-5 text-rose-400" />
+                  <div className="text-xs font-bold text-white">Alpemox Cuts</div>
+                  <div className="text-[10px] text-rose-200/80">CapCut Reels · AI Kes</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-testid="hub-photo-card"
+                  onClick={() => launchApp('photo')}
+                  className="flex flex-col items-start gap-1 rounded-xl border border-sky-400/35 bg-sky-500/15 p-3 text-left transition hover:bg-sky-500/25"
+                >
+                  <AlpemoxAppLogo appId="alpemox-photo" size={22} />
+                  <div className="text-xs font-bold text-white">Alpemox Photo</div>
+                  <div className="text-[10px] text-sky-200/80">Photoshop · BG Sil · LUT</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-testid="hub-game-card"
+                  onClick={() => launchApp('game')}
+                  className="flex flex-col items-start gap-1 rounded-xl border border-amber-400/35 bg-amber-500/15 p-3 text-left transition hover:bg-amber-500/25"
+                >
+                  <AlpemoxAppLogo appId="alpemox-game" size={22} />
+                  <div className="text-xs font-bold text-white">Alpemox Game ★</div>
+                  <div className="text-[10px] text-amber-200/80">3D Oyun · D-Pad · MCP</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-testid="hub-vector-card"
+                  onClick={() => launchApp('vector')}
+                  className="flex flex-col items-start gap-1 rounded-xl border border-purple-400/35 bg-purple-500/15 p-3 text-left transition hover:bg-purple-500/25"
+                >
+                  <AlpemoxAppLogo appId="alpemox-vector" size={22} />
+                  <div className="text-xs font-bold text-white">Alpemox Vector</div>
+                  <div className="text-[10px] text-purple-200/80">Logo · Bezier · SVG</div>
                 </button>
               </div>
             </div>
@@ -586,6 +652,30 @@ export function AlpemoxLauncher() {
           </div>
         )}
       </main>
+
+      {/* Mobile Sticky Bottom Launcher Nav */}
+      <nav className="grid shrink-0 grid-cols-4 border-t border-zinc-800 bg-[#0f1117] pb-[env(safe-area-inset-bottom)] md:hidden">
+        {(
+          [
+            ['apps', 'Uygulamalar', Play],
+            ['projects', 'Projeler', FolderOpen],
+            ['packs', 'Paketler', Package],
+            ['roadmap', 'İstekler', Sparkles],
+          ] as const
+        ).map(([id, label, Icon]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setTab(id)}
+            className={`flex flex-col items-center justify-center gap-1 py-2 text-[10px] font-semibold ${
+              tab === id ? 'text-[#4e7bfb]' : 'text-zinc-400'
+            }`}
+          >
+            <Icon className="h-4 w-4" />
+            <span>{label}</span>
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }
