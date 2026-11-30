@@ -29,8 +29,8 @@ Mimari yaklaşımı [ArtCraft](https://github.com/storytold/artcraft) (MIT / Apa
 | ![Website](docs/screenshots/website.png) | ![3D Stage](docs/screenshots/stage3d.png) |
 | **Photo + 4-Açı Turnaround Grid** | **Vektör (Bezier, Poligon, Animasyonlu SVG)** |
 | ![Photo](docs/screenshots/photo.png) | ![Vector](docs/screenshots/vector.png) |
-| **Film (Çok Kanallı Timeline + Synth Ses)** | — |
-| ![Film](docs/screenshots/film.png) | |
+| **Film (Çok Kanallı Timeline + Synth Ses)** | **★ Alpemox Cuts (Mobil CapCut / Reels Editörü)** |
+| ![Film](docs/screenshots/film.png) | <img src="docs/screenshots/cuts-mobile.png" width="220" alt="Alpemox Cuts Mobil" /> |
 
 ## 🚀 Hızlı Başlangıç
 

@@ -7,6 +7,7 @@ import {
   PanelLeft,
   PanelRight,
   Cloud,
+  Flame,
 } from 'lucide-react';
 import { ALPEMOX_SUITE_APPS } from '@opencraft/shared';
 import { useStudioStore } from './store/useStudioStore';
@@ -20,6 +21,7 @@ import { Stage3DViewport } from './components/Stage3DViewport';
 import { GameEngineEditor } from './components/GameEngineEditor';
 import { VectorEditor } from './components/VectorEditor';
 import { FilmEditor } from './components/FilmEditor';
+import { MobileReelsEditor } from './components/MobileReelsEditor';
 import { MoodboardEditor } from './components/MoodboardEditor';
 import { PipelineGraph } from './components/PipelineGraph';
 import { CraftInspector } from './components/CraftInspector';
@@ -71,6 +73,10 @@ export default function App() {
     );
   }
 
+  if (activePage === 'cuts') {
+    return <MobileReelsEditor />;
+  }
+
   const activeApp = ALPEMOX_SUITE_APPS.find((a) => a.mode === viewportMode) || ALPEMOX_SUITE_APPS[0];
 
   return (
@@ -107,6 +113,16 @@ export default function App() {
             className="hidden items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2 py-1 text-[11px] text-slate-300 hover:border-[#4e7bfb] hover:text-white sm:flex"
           >
             <span>{t(locale, 'launcher')}</span>
+          </button>
+
+          <button
+            onClick={() => setActivePage('cuts')}
+            data-testid="studio-cuts-nav-btn"
+            className="flex items-center gap-1 rounded-md border border-rose-500/40 bg-rose-500/15 px-2 py-1 text-[11px] font-semibold text-rose-200 hover:bg-rose-500/25"
+            title="CapCut/CutRise Tarzı Mobil Reels Editörü"
+          >
+            <Flame className="h-3 w-3 text-rose-400" />
+            <span className="hidden sm:inline">Cuts (Reels)</span>
           </button>
 
           <button

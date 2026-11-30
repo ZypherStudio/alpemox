@@ -60,9 +60,13 @@ Inspired architecturally by [ArtCraft](https://github.com/storytold/artcraft) (M
     </td>
   </tr>
   <tr>
-    <td colspan="2" align="center">
+    <td width="50%">
       <strong>Film Editor (Multi-track Timeline + Motion + Synth)</strong><br/>
-      <img src="docs/screenshots/film.png" alt="Alpemox Film Editor" width="520" />
+      <img src="docs/screenshots/film.png" alt="Alpemox Film Editor" />
+    </td>
+    <td width="50%">
+      <strong>★ Alpemox Cuts (Mobile-First CapCut Reels Studio)</strong><br/>
+      <img src="docs/screenshots/cuts-mobile.png" alt="Alpemox Cuts Mobile Reels" width="240" />
     </td>
   </tr>
 </table>

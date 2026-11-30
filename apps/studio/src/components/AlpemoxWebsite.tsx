@@ -16,6 +16,7 @@ import {
   MessageSquarePlus,
   ThumbsUp,
   Mail,
+  Flame,
 } from 'lucide-react';
 import {
   ALPEMOX_SUITE_APPS,
@@ -321,6 +322,14 @@ export function AlpemoxWebsite() {
                   <Download className="h-4 w-4" />
                   Alpemox Launcher İndir ({selectedOs})
                 </a>
+                <button
+                  onClick={() => setActivePage('cuts')}
+                  data-testid="hero-cuts-btn"
+                  className="flex items-center gap-2 bg-gradient-to-r from-rose-500 to-amber-500 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:brightness-110"
+                >
+                  <Flame className="h-4 w-4" />
+                  Alpemox Cuts (Mobil Reels)
+                </button>
                 <button
                   onClick={() => setActivePage('launcher')}
                   className={`flex items-center gap-2 border px-6 py-3 text-xs font-bold uppercase tracking-wider transition ${borderLine} ${bgCard} hover:border-[#4e7bfb]`}

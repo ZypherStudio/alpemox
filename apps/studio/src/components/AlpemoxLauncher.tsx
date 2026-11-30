@@ -133,9 +133,9 @@ export function AlpemoxLauncher() {
   };
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#0b0b0c] text-slate-100">
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#0b0b0c] text-slate-100 md:flex-row">
       {/* Launcher Left Rail */}
-      <aside className="flex w-60 shrink-0 flex-col justify-between border-r border-zinc-800 bg-[#0f1117] p-4">
+      <aside className="hidden w-60 shrink-0 flex-col justify-between border-r border-zinc-800 bg-[#0f1117] p-4 md:flex">
         <div>
           <div className="flex items-center gap-2.5 pb-5">
             <AlpemoxBrandLogo size={36} />
@@ -223,13 +223,22 @@ export function AlpemoxLauncher() {
                 </h1>
               </div>
 
-              <button
-                onClick={() => launchApp('hybrid')}
-                className="flex items-center gap-2 rounded-lg bg-[#4e7bfb] px-4 py-2 text-xs font-bold text-white hover:bg-[#3b69ea]"
-              >
-                <Play className="h-3.5 w-3.5" />
-                Ana Stüdyoyu Başlat
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={() => setActivePage('cuts')}
+                  className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-rose-500 to-amber-500 px-4 py-2 text-xs font-bold text-white hover:brightness-110"
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  Mobil Reels (Cuts)
+                </button>
+                <button
+                  onClick={() => launchApp('hybrid')}
+                  className="flex items-center gap-2 rounded-lg bg-[#4e7bfb] px-4 py-2 text-xs font-bold text-white hover:bg-[#3b69ea]"
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  Ana Stüdyoyu Başlat
+                </button>
+              </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

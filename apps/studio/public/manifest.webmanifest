@@ -1,11 +1,11 @@
 {
-  "name": "Alpemox Creative Suite",
-  "short_name": "Alpemox",
-  "start_url": "/?page=launcher",
+  "name": "Alpemox Cuts & Creative Studio",
+  "short_name": "Alpemox Cuts",
+  "start_url": "/?page=cuts",
   "display": "standalone",
-  "background_color": "#0b0b0c",
+  "background_color": "#090a0f",
   "theme_color": "#4e7bfb",
-  "description": "Açık kaynak 2D/3D/Vektör/Video ve AI Yaratıcı Stüdyo Paketi",
+  "description": "Mobil uyumlu AI destekli Reels / Shorts / TikTok video kurgu stüdyosu ve açık kaynak yaratıcı paket",
   "icons": [
     {
       "src": "/alpemox-icon.svg",
