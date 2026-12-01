@@ -85,8 +85,8 @@ export default function App() {
       <header className="flex h-12 shrink-0 items-center justify-between gap-1.5 border-b border-slate-800/80 bg-[#0d1018] px-2 sm:px-3 overflow-hidden">
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
-            onClick={() => setActivePage('site')}
-            title="Alpemox Ana Site & İndirme Merkezi"
+            onClick={() => setActivePage('launcher')}
+            title="Alpemox Ana Stüdyo Hub"
             className="flex items-center gap-2 rounded-md pr-1 transition hover:bg-slate-900"
           >
             <AlpemoxAppLogo appId={activeApp.id} size={26} />
@@ -101,18 +101,11 @@ export default function App() {
           </button>
 
           <button
-            onClick={() => setActivePage('site')}
-            className="hidden items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2 py-1 text-[11px] text-slate-300 hover:border-[#4e7bfb] hover:text-white sm:flex"
+            onClick={() => setActivePage('launcher')}
+            className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:border-[#4e7bfb] hover:text-white"
           >
             <Globe className="h-3 w-3 text-[#4e7bfb]" />
-            <span>{t(locale, 'site')}</span>
-          </button>
-
-          <button
-            onClick={() => setActivePage('launcher')}
-            className="hidden items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2 py-1 text-[11px] text-slate-300 hover:border-[#4e7bfb] hover:text-white sm:flex"
-          >
-            <span>{t(locale, 'launcher')}</span>
+            <span>Ana Hub</span>
           </button>
 
           <button

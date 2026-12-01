@@ -1,7 +1,7 @@
 {
   "name": "Alpemox Cuts & Creative Studio",
   "short_name": "Alpemox Cuts",
-  "start_url": "/?page=cuts",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#090a0f",
   "theme_color": "#4e7bfb",

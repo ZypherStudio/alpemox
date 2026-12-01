@@ -751,16 +751,16 @@ export const MobileReelsEditor: React.FC = () => {
   };
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col bg-[#090a0f] text-slate-100 select-none overflow-hidden">
+    <div className="flex h-[100dvh] w-full flex-col bg-[#06070b] text-slate-100 select-none overflow-hidden">
       {/* Compact CapCut-Style Mobile Top Header */}
-      <header className="flex items-center justify-between border-b border-white/10 bg-[#0d1018] px-3 py-2.5 shrink-0">
+      <header className="flex items-center justify-between border-b border-white/10 bg-[#0b0d14]/90 px-3 py-2.5 backdrop-blur-md shrink-0">
         <div className="flex items-center gap-2">
           <button
             type="button"
             data-testid="cuts-back-btn"
-            onClick={() => setActivePage('site')}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
-            title="Ana Sayfaya Dön"
+            onClick={() => setActivePage('launcher')}
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition active:scale-95 hover:bg-white/10"
+            title="Ana Stüdyo Hub'a Dön"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
@@ -768,7 +768,7 @@ export const MobileReelsEditor: React.FC = () => {
             <div className="flex items-center gap-1.5 text-xs font-bold text-white">
               <Flame className="h-4 w-4 text-rose-400" />
               <span>Alpemox Cuts</span>
-              <span className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[9px] font-bold text-rose-300">
+              <span className="rounded-full bg-rose-500/20 px-1.5 py-0.5 text-[9px] font-bold text-rose-300">
                 REELS
               </span>
             </div>
@@ -779,16 +779,18 @@ export const MobileReelsEditor: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-1.5">
-          <select
+          <button
+            type="button"
             data-testid="reels-aspect-select"
-            value={aspect}
-            onChange={(e) => setAspect(e.target.value as ReelsAspect)}
-            className="h-9 rounded-xl border border-white/15 bg-slate-900 px-2.5 py-0 text-xs font-medium leading-none text-slate-100"
+            onClick={() =>
+              setAspect((prev) => (prev === '9:16' ? '1:1' : prev === '1:1' ? '16:9' : '9:16'))
+            }
+            className="flex h-9 items-center gap-1 rounded-xl border border-white/15 bg-white/5 px-2.5 text-xs font-bold leading-none text-slate-100 transition active:scale-95 hover:bg-white/10"
+            title="En-Boy Oranı Değiştir"
           >
-            <option value="9:16">9:16 Reels</option>
-            <option value="1:1">1:1 Kare</option>
-            <option value="16:9">16:9 Yatay</option>
-          </select>
+            <span>{aspect}</span>
+            <span className="text-[10px] text-slate-400">▾</span>
+          </button>
 
           <button
             type="button"
@@ -803,7 +805,7 @@ export const MobileReelsEditor: React.FC = () => {
             data-testid="reels-export-btn"
             disabled={recording}
             onClick={handleExportVideo}
-            className="flex h-9 items-center gap-1.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 px-3.5 text-xs font-bold text-white shadow-lg shadow-rose-500/20 hover:brightness-110 disabled:opacity-50"
+            className="flex h-9 items-center gap-1.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 px-3.5 text-xs font-bold text-white shadow-lg shadow-rose-500/25 transition active:scale-95 hover:brightness-110 disabled:opacity-50"
           >
             <Download className="h-3.5 w-3.5" />
             {recording ? 'Kaydediliyor...' : 'İndir'}
@@ -812,14 +814,14 @@ export const MobileReelsEditor: React.FC = () => {
       </header>
 
       {/* Center Vertical Video Preview Canvas */}
-      <div className="relative flex flex-1 min-h-0 items-center justify-center bg-[#06070b] p-2 sm:p-4">
+      <div className="relative flex flex-1 min-h-0 items-center justify-center bg-[#06070b] bg-[radial-gradient(ellipse_at_center,rgba(244,63,94,0.10)_0%,transparent_68%)] p-2 sm:p-4">
         <canvas
           ref={canvasRef}
           data-testid="reels-preview-canvas"
           width={canvasSize.w}
           height={canvasSize.h}
           onClick={() => setPlaying((p) => !p)}
-          className="max-h-full max-w-full cursor-pointer rounded-2xl border border-white/15 shadow-2xl"
+          className="max-h-full max-w-full cursor-pointer rounded-2xl border border-white/15 shadow-2xl shadow-black/70"
         />
 
         {/* Floating Play/Pause Button & AI Auto-Cut Pill */}
@@ -851,9 +853,44 @@ export const MobileReelsEditor: React.FC = () => {
         )}
       </div>
 
-      {/* Horizontal Touch Clip Strip */}
-      <div className="border-t border-white/10 bg-[#0b0e16] px-3 py-2 shrink-0">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      {/* Interactive Timeline Scrubber + Horizontal Touch Clip Strip */}
+      <div className="border-t border-white/10 bg-[#0a0c13] px-3 pt-2 pb-2 shrink-0 space-y-2">
+        <div className="flex items-center gap-2.5">
+          <span className="font-mono text-[10px] font-semibold text-rose-300 w-8 shrink-0">
+            {currentTime.toFixed(1)}s
+          </span>
+          <div
+            role="slider"
+            tabIndex={0}
+            aria-label="Zaman Çizelgesi Playhead"
+            aria-valuemin={0}
+            aria-valuemax={Number(totalDuration.toFixed(1))}
+            aria-valuenow={Number(currentTime.toFixed(1))}
+            data-testid="reels-scrubber-bar"
+            onClick={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+              setCurrentTime(Number((ratio * totalDuration).toFixed(2)));
+            }}
+            className="relative flex-1 h-4 flex items-center cursor-pointer group touch-none"
+          >
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-rose-500 via-amber-400 to-sky-400 transition-[width] duration-75"
+                style={{ width: `${Math.min(100, (currentTime / Math.max(0.1, totalDuration)) * 100)}%` }}
+              />
+            </div>
+            <div
+              className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-rose-500 shadow-md shadow-rose-500/40 transition-[left] duration-75"
+              style={{ left: `${Math.min(100, (currentTime / Math.max(0.1, totalDuration)) * 100)}%` }}
+            />
+          </div>
+          <span className="font-mono text-[10px] text-slate-400 w-8 text-right shrink-0">
+            {totalDuration.toFixed(1)}s
+          </span>
+        </div>
+
+        <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5">
           {clips.map((c, idx) => {
             const active = selectedClip?.id === c.id;
             return (
@@ -865,9 +902,9 @@ export const MobileReelsEditor: React.FC = () => {
                   const offset = clips.slice(0, idx).reduce((a, x) => a + x.durationSec, 0);
                   setCurrentTime(offset);
                 }}
-                className={`flex shrink-0 flex-col justify-between rounded-xl border px-3 py-2 text-left transition min-w-[126px] ${
+                className={`flex shrink-0 flex-col justify-between rounded-xl border px-3 py-2 text-left transition active:scale-[0.98] min-w-[126px] ${
                   active
-                    ? 'border-rose-400 bg-rose-500/15'
+                    ? 'border-rose-400 bg-rose-500/15 shadow-sm shadow-rose-500/10'
                     : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'
                 }`}
               >

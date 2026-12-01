@@ -231,11 +231,11 @@ function scheduleSave(project: ProjectState) {
 }
 
 function getInitialRoute(): { activePage: AppPage; viewportMode: ViewportMode } {
-  if (typeof window === 'undefined') return { activePage: 'site', viewportMode: 'hybrid' };
+  if (typeof window === 'undefined') return { activePage: 'launcher', viewportMode: 'hybrid' };
   const params = new URLSearchParams(window.location.search);
   const p = params.get('page');
   const page: AppPage =
-    p === 'studio' ? 'studio' : p === 'launcher' ? 'launcher' : p === 'cuts' ? 'cuts' : 'site';
+    p === 'site' ? 'site' : p === 'studio' ? 'studio' : p === 'cuts' ? 'cuts' : 'launcher';
   const modeParam = params.get('mode') as ViewportMode | null;
   const validModes: ViewportMode[] = ['hybrid', 'photo', 'vector', 'film', '3d', 'game', 'moodboard', 'pipeline'];
   const viewportMode = modeParam && validModes.includes(modeParam) ? modeParam : 'hybrid';
